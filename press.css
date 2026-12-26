@@ -90,7 +90,7 @@ body:has(.reader[open]){overflow:hidden}
 .datong-film{display:block;text-decoration:none}
 .datong-film figure::before{
   content:"";position:absolute;inset:-4%;
-  background:center / cover no-repeat url("assets/images/datong.png");
+  background:center / cover no-repeat var(--still, none);
   filter:blur(12px);
 }
 .datong-film figure img{

@@ -8,14 +8,14 @@
 /* ---------- Fonts (bundled open-source fallbacks for Exact Block / Square Sans) ---------- */
 @font-face {
   font-family: "Noto Serif SC";
-  src: url("assets/fonts/NotoSerifSC-VF.ttf") format("truetype");
+  src: url("assets/web/Serif.woff2") format("woff2");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+  src: url("assets/web/Sans.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -2419,10 +2419,10 @@ html.js .stat:nth-child(4).reveal {
 #archive{padding-bottom:clamp(72px,8.5vw,144px);background:#fff}
 
 .campus-card{display:block;text-decoration:none}
-.welcome-cover{--still:url("assets/images/welcome-0.jpg");--frame-height:49%}
-.spring-film{--still:url("assets/images/campus-spring.png");--frame-height:60%}
+.welcome-cover{--frame-height:49%}
+.spring-film{--frame-height:60%}
 .campus-card figure::before{
-  content:"";position:absolute;inset:-5%;background:var(--still) center/cover no-repeat;filter:blur(13px)
+  content:"";position:absolute;inset:-5%;background:var(--still, none) center/cover no-repeat;filter:blur(13px)
 }
 .campus-card figure img{
   position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:var(--frame-height);object-fit:cover;
@@ -2435,7 +2435,7 @@ html.js .stat:nth-child(4).reveal {
   a.campus-card[href]:hover figure img{transform:translateY(-50%) scale(1.035)}
 }
 
-.yanqing-cover{--still:url("assets/images/yanqing.jpg");--frame-height:51%}
+.yanqing-cover{--frame-height:51%}
 
 @media(min-width:990px){#archive .archive__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}#archive .archive__cap h3{font-size:clamp(17px,1.42vw,24px)}}
 #creator{background:#fff;color:#191919;--canvas:#fff;padding-bottom:clamp(72px,8vw,140px)}

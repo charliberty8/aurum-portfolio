@@ -9,14 +9,15 @@ function pose(T,w,mobile,i,arrival){
  return {mx,point,pw,ph};
 }
 if(typeof document!='undefined') (()=>{
-const T=window.THREE,root=document.querySelector('#press'),deck=root.querySelector('.folios'),dialog=root.querySelector('dialog');
+let T=window.THREE;
+const root=document.querySelector('#press'),deck=root.querySelector('.folios'),dialog=root.querySelector('dialog');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),mobile=matchMedia('(max-width:800px)');
 const all=[...deck.querySelectorAll('.folio-item')].map((el,i)=>{
  const paper=el.querySelector('.paper'),label=el.querySelector('.legend'),front=el.querySelector('.paper-front'),path=el.querySelector('path.lead'),dot=el.querySelector('circle.pin');
  const src=el.dataset.image||'assets/images/press-0'+(i+1)+'.jpg',url=/^https?:\/\//i.test(el.dataset.url)?el.dataset.url:'',body=el.querySelector('template').content.textContent.trim();
  const story=el.querySelector('template').content.querySelector('.news-story');
  let full;
- if(!story && (el.dataset.image||document.querySelector('link[href="press.css"]'))){
+ if(!story && (el.dataset.image||document.querySelector('link[href^="press.css"]'))){
   const img=new Image();img.className='scan-cover';img.alt=label.querySelector('strong').textContent;
   img.onload=()=>{full=img;front.replaceChildren(img)};img.src=src;
  }
@@ -75,10 +76,20 @@ function draw(time){
  });
  if(moving)wake()
 }
-function begin(){visible=true;wake()}
-if(T && 'IntersectionObserver' in window&&!reduced.matches){
- const observer=new IntersectionObserver(items=>{if(items.some(e=>e.isIntersecting)){observer.disconnect();begin()}});
- observer.observe(deck);
+// Load the 3D library only when the reader approaches the press section.
+function begin(){
+ visible=true;
+ if(T){wake();return}
+ const lib=document.createElement('script');
+ lib.src='assets/three.min.js';
+ lib.onload=()=>{T=window.THREE;wake()};
+ document.head.appendChild(lib);
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){observer.disconnect();begin()}
+ },{rootMargin:'1000px 0px'});
+ observer.observe(root);
 }else begin();
 if('ResizeObserver' in window)new ResizeObserver(wake).observe(deck);
 if(document.fonts)document.fonts.ready.then(wake);window.addEventListener('resize',wake);

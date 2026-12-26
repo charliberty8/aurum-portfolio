@@ -23,6 +23,15 @@
         file in with the exact filename and refresh — no code change needed.
      -------------------------------------------------------------------------- */
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Reuse the thumbnail after native lazy loading, including cached images.
+  document.querySelectorAll(".archive__item img").forEach((img) => {
+    const setBackdrop = () => {
+      if (img.naturalWidth) img.parentElement.style.setProperty("--still", 'url("' + img.currentSrc + '")');
+    };
+    img.addEventListener("load", setBackdrop);
+    if (img.complete) setBackdrop();
+  });
+
   const mediaItems = Array.from(document.querySelectorAll("[data-media][data-src]"));
 
   mediaItems.forEach((figure, index) => {
